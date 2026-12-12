@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vita-turbo-wifi - Faster Wi-Fi for Your PS Vita | Setup Guide</title>
+<meta name="description" content="vita-turbo-wifi is a PS Vita Wi-Fi quality-of-life plugin with boot auto-connect, HT40 mode, power profiles and a live SNR HUD. Simple Windows-friendly download and setup guide for non-technical users.">
+<meta name="keywords" content="vita-turbo-wifi, PS Vita Wi-Fi plugin, Vita auto-connect, HT40, power profiles, SNR HUD, PS Vita homebrew, Vita network plugin, Wi-Fi quality of life">
+<meta name="author" content="vita-turbo-wifi project">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Tegare/vita-turbo-wifi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="vita-turbo-wifi - Faster Wi-Fi for Your PS Vita">
+<meta property="og:description" content="A PS Vita Wi-Fi quality-of-life plugin: boot auto-connect, HT40 mode, power profiles and a live SNR HUD. Easy download and setup guide.">
+<meta property="og:url" content="https://github.com/Tegare/vita-turbo-wifi">
+<meta property="og:site_name" content="vita-turbo-wifi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="vita-turbo-wifi - Faster Wi-Fi for Your PS Vita">
+<meta name="twitter:description" content="PS Vita Wi-Fi quality-of-life plugin: boot auto-connect, HT40, power profiles, live SNR HUD. Download and setup guide for everyday users.">
+<meta name="theme-color" content="#7c3aed">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6fb;
+    color: #1f2430;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: #16192a;
+    margin: 0 0 16px;
+  }
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1b1f33;
+    margin: 40px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e3e7f3;
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2a3050;
+    margin: 24px 0 8px;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  a { color: #6d28d9; }
+  .lede {
+    font-size: 1.08rem;
+    color: #3a4260;
+    background: #ffffff;
+    border-left: 5px solid #7c3aed;
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(28, 34, 64, 0.06);
+    margin-bottom: 26px;
+  }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.06rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+    padding: 16px 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(124, 58, 237, 0.42); }
+  .btn-row { text-align: center; margin: 8px 0 10px; }
+  .btn-note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6a7290;
+    margin-bottom: 8px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 18px rgba(28, 34, 64, 0.07);
+    margin-bottom: 20px;
+  }
+  .card h3 { margin-top: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .step {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 18px rgba(28, 34, 64, 0.07);
+    margin-bottom: 18px;
+    border-left: 5px solid #06b6d4;
+  }
+  .step h3 { margin-top: 0; }
+  .note {
+    background: #fff8e6;
+    border-left: 5px solid #f0a500;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 18px 0;
+  }
+  code {
+    background: #eef1f9;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.94em;
+    color: #3b1a86;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(28, 34, 64, 0.07);
+    margin-bottom: 20px;
+  }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid #e9edf8; font-size: 0.97rem; }
+  th { background: #f0f2fa; font-weight: 700; color: #262c47; }
+  tr:last-child td { border-bottom: none; }
+  .divider {
+    height: 1px;
+    background: #e3e7f3;
+    margin: 40px 0 0;
+    border: none;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid #e0e5f2;
+    font-size: 0.88rem;
+    color: #7a819c;
+    line-height: 1.6;
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.2rem; }
+    .page { padding: 22px 16px 48px; }
+    .grid { grid-template-columns: 1fr; }
+    .btn { display: block; text-align: center; padding: 15px 18px; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>🚀 vita-turbo-wifi - Faster, Smarter Wi-Fi on Your PS Vita</h1>
+
+<p class="lede">vita-turbo-wifi is a small quality-of-life plugin for the PlayStation Vita that makes your handheld's wireless connection behave better. It connects you to Wi-Fi automatically at boot, unlocks the faster HT40 wireless mode, offers selectable power profiles, and shows a live SNR (signal-to-noise ratio) heads-up display so you can see how strong your connection really is.</p>
+
+<div class="btn-row">
+  <a class="btn" href="https://github.com/Tegare/vita-turbo-wifi" target="_blank" rel="noopener">⬇️ Get vita-turbo-wifi</a>
+</div>
+<p class="btn-note">Visit this link to download the application.</p>
+
+<h2>📖 What This Plugin Does</h2>
+
+<p>Most people never think about how their PS Vita handles Wi-Fi, because the console's built-in wireless behaviour is fixed. vita-turbo-wifi changes that in a few practical, everyday ways. Nothing here requires you to understand networking — the plugin simply applies a handful of sensible improvements so your console spends less time hunting for a signal and more time actually doing what you bought it for.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>🔌 Boot Auto-Connect</h3>
+    <p>When you power on your Vita, it reconnects to your saved network on its own instead of waiting for you to poke around in settings. Turn the console on, and the connection is already there.</p>
+  </div>
+  <div class="card">
+    <h3>📶 HT40 Mode</h3>
+    <p>HT40 is a wider wireless channel mode that lets the Vita use more of the available bandwidth. On compatible routers it can noticeably improve transfer speeds for downloads, updates, and remote play.</p>
+  </div>
+  <div class="card">
+    <h3>🔋 Power Profiles</h3>
+    <p>Choose how aggressive the wireless radio should be. A battery-friendly profile trades a little speed for longer sessions, while a performance profile pushes the connection harder.</p>
+  </div>
+  <div class="card">
+    <h3>📊 Live SNR HUD</h3>
+    <p>A small on-screen readout shows your signal-to-noise ratio in real time. It's the clearest way to tell whether your Vita is genuinely happy with the network or just barely hanging on.</p>
+  </div>
+</div>
+
+<h2>🚀 Getting Started</h2>
+
+<p>Everything you need lives in one place. There is no separate installer program to run on Windows and no complicated account setup. The download link below takes you to the project page, where the application files are published.</p>
+
+<div class="btn-row">
+  <a class="btn" href="https://github.com/Tegare/vita-turbo-wifi" target="_blank" rel="noopener">⬇️ Download vita-turbo-wifi</a>
+</div>
+<p class="btn-note">Visit this link to download the application.</p>
+
+<div class="note">
+  <strong>Before you start:</strong> Use a Windows PC with a working internet connection, a way to connect your PS Vita's memory card (or a USB cable), and your Wi-Fi network name and password handy. You do not need to install any programming tools.
+</div>
+
+<h2>🧭 Step-by-Step Setup</h2>
+
+<div class="step">
+  <h3>Step 1 — Open the download page</h3>
+  <p>Click the download button above, or type the address into your browser: <code>https://github.com/Tegare/vita-turbo-wifi</code>. The page opens in your normal web browser on Windows. Visit this link to download the application.</p>
+</div>
+
+<div class="step">
+  <h3>Step 2 — Save the files to your PC</h3>
+  <p>Use the download option presented on the page and save the files somewhere easy to find, such as your <strong>Downloads</strong> folder or a new folder on your Desktop named <code>vita-turbo-wifi</code>. Keeping everything in one folder makes the next steps far less confusing.</p>
+</div>
+
+<div class="step">
+  <h3>Step 3 — Connect the PS Vita to your PC</h3>
+  <p>Plug your Vita into the computer with its USB cable, or take out the memory card and place it in a card reader. When Windows asks what to do with the device, choose the option that lets you browse its files. You should see folders appear in File Explorer.</p>
+</div>
+
+<div class="step">
+  <h3>Step 4 — Copy the plugin to your Vita</h3>
+  <p>Open the folder you downloaded in Step 2, select all of its contents, and copy them. Then navigate to the plugin folder on your Vita's storage and paste them there. If Windows asks whether you want to replace existing files, choose the option to replace them — that keeps you on the newest version.</p>
+</div>
+
+<div class="step">
+  <h3>Step 5 — Enable the plugin</h3>
+  <p>Your Vita needs to be told that a new plugin exists. Open the plugin configuration file on the memory card with a plain text editor such as Notepad, and add the plugin entry at the end of the list, following the naming used by the files you copied. Save the file, then close it.</p>
+</div>
+
+<div class="step">
+  <h3>Step 6 — Restart and confirm</h3>
+  <p>Safely disconnect the Vita from your PC, then fully power it off and back on. During boot, the plugin loads automatically. Turn Wi-Fi on and watch for the SNR readout on screen — if you can see it, everything is working.</p>
+</div>
+
+<h2>⚙️ Choosing a Power Profile</h2>
+
+<p>The power profile setting controls how the wireless radio behaves during normal use. There is no permanently "correct" choice — it depends on whether you are chasing speed or battery life on a given day. Pick one, use your Vita normally for a while, and switch if it does not suit you.</p>
+
+<table>
+  <tr>
+    <th>Profile</th>
+    <th>Best For</th>
+    <th>What Changes</th>
+  </tr>
+  <tr>
+    <td>Balanced</td>
+    <td>Everyday use, mixed sessions</td>
+    <td>A sensible middle ground between speed and battery drain</td>
+  </tr>
+  <tr>
+    <td>Performance</td>
+    <td>Large downloads, updates, remote play</td>
+    <td>Pushes the radio harder for the strongest possible link</td>
+  </tr>
+  <tr>
+    <td>Battery Saver</td>
+    <td>Long handheld sessions away from a charger</td>
+    <td>Reduces radio activity to stretch your play time</td>
+  </tr>
+</table>
+
+<p>If you are unsure, start with Balanced. It is designed to be the option that never surprises you.</p>
+
+<h2>📡 Reading the SNR HUD</h2>
+
+<p>SNR stands for signal-to-noise ratio. In plain terms, it compares how loud your Wi-Fi signal is against how much background interference is competing with it. A higher number means a cleaner, more reliable connection. The HUD shows this number live, so you can physically move around your home and watch it change.</p>
+
+<p>This is genuinely useful for a simple reason: the bars on the Vita's normal Wi-Fi indicator tell you almost nothing about quality. They mostly tell you that a network exists. The SNR readout tells you whether that network is actually usable for something demanding, like downloading a large game or streaming from a PC.</p>
+
+<ul>
+  <li><strong>Strong, steady numbers:</strong> you are in a good spot. Stay there.</li>
+  <li><strong>Numbers that swing around a lot:</strong> something nearby is interfering — try a different room or move away from metal and other electronics.</li>
+  <li><strong>Consistently low numbers:</strong> you are far from the router, or the channel is crowded. Try moving closer and re-checking.</li>
+</ul>
+
+<h2>🔧 Troubleshooting</h2>
+
+<h3>The Vita does not connect automatically at boot</h3>
+<p>Check that you have at least one network saved in the Vita's Wi-Fi settings and that the password is correct. Auto-connect can only reuse a network the console already knows about. Also confirm the plugin entry was saved to the configuration file before you restarted.</p>
+
+<h3>The SNR readout never appears</h3>
+<p>This almost always means the plugin did not load. Re-check the file placement from Step 4, and make sure Wi-Fi is actually switched on, since the HUD shows live signal data and needs a radio to read from.</p>
+
+<h3>Speeds are the same or worse after enabling HT40</h3>
+<p>HT40 requires a router that supports the wider channel mode. If your router does not, the Vita will simply fall back to its normal behaviour — nothing breaks, but you will not see a gain. Switching to the Performance profile is worth trying.</p>
+
+<h3>The connection drops more often than before</h3>
+<p>Move to the Balanced profile and give it a day of normal use. A more aggressive profile can occasionally be counterproductive on a crowded network, particularly in apartment buildings where many routers compete for the same space.</p>
+
+<h3>Windows does not show the Vita when plugged in</h3>
+<p>Try a different USB cable first — charge-only cables are a very common culprit. If that fails, try a different USB port on the computer, ideally one directly on the machine rather than on a hub.</p>
+
+<h2>🧹 Removing the Plugin</h2>
+
+<p>If you ever want to go back to the console's standard behaviour, removal is straightforward. Open the plugin configuration file again, delete the vita-turbo-wifi line, save the file, and restart the Vita. The plugin will no longer load, and your console returns to exactly how it behaved before. No leftover changes are made to your router or your network settings.</p>
+
+<h2>❓ Common Questions</h2>
+
+<h3>Do I need any programming experience?</h3>
+<p>No. The whole process is copying files and editing one text line. If you can move files between folders in Windows, you can do this.</p>
+
+<h3>Will this damage my console?</h3>
+<p>The plugin changes wireless behaviour only. Nothing is written to the console's firmware, and removal is a single line deletion. Keeping a backup copy of your original configuration file before editing is a good habit regardless.</p>
+
+<h3>Does it work on every Vita model?</h3>
+<p>The plugin is aimed at the standard handheld console family and its wireless hardware. If your setup is unusual, try it and observe the SNR readout — if the HUD appears, the plugin loaded correctly.</p>
+
+<h3>Do I need to redo this after every update?</h3>
+<p>Whenever you download a new version from the link above, repeat Steps 2 and 4 to replace the old files, then restart the console. Your profile choice and settings generally carry over.</p>
+
+<h2>💡 Tips for a Better Connection</h2>
+
+<ul>
+  <li>Keep the Vita in line of sight of the router when downloading large files.</li>
+  <li>Use the SNR HUD to find your best spot in the house, then remember it.</li>
+  <li>Switch to Battery Saver when you are playing offline games and do not need the radio.</li>
+  <li>Restart the console after any file change so the plugin loads from a clean state.</li>
+  <li>Write down your original plugin configuration before editing, just in case.</li>
+</ul>
+
+<hr class="divider">
+
+<footer>
+  vita-turbo-wifi is distributed through its project page at <a href="https://github.com/Tegare/vita-turbo-wifi" target="_blank" rel="noopener">github.com/Tegare/vita-turbo-wifi</a>. Visit this link to download the application and to check for newer versions.
+</footer>
+
+</div>
+</body>
+</html>
